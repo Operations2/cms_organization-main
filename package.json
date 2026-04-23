@@ -1,0 +1,58 @@
+{
+  "type": "commonjs",
+  "name": "atssoftware",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "engines": {
+    "node": "20.x"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:sms-webhook": "node --test tests/zoomSmsWebhook.test.js",
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "cleanup:archived-job-applications:dry": "node scripts/cleanup-archived-job-applications.js --dry-run",
+    "cleanup:archived-job-applications:apply": "node scripts/cleanup-archived-job-applications.js --apply",
+    "query:visible-fields": "node scripts/query-visible-field-definitions.js",
+    "rename:field-definition-names": "node scripts/rename-field-definition-names-by-sort-order.js",
+    "rename:hidden-field-labels": "node scripts/rename-hidden-field-labels-by-sort-order.js",
+    "populate:field-definitions-to-500": "node scripts/populate-custom-field-definitions-to-500.js",
+    "gitadd": "git add . && git commit -m \"Backend Updated Tasks Done\" && git push origin main"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@upstash/qstash": "^2.10.1",
+    "@vercel/blob": "^2.0.0",
+    "axios": "^1.13.2",
+    "bcrypt": "^5.1.1",
+    "bcryptjs": "^3.0.3",
+    "body-parser": "^1.20.3",
+    "cheerio": "^1.0.0",
+    "compression": "^1.8.0",
+    "cors": "^2.8.5",
+    "crypto-js": "^4.2.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-validator": "^7.2.1",
+    "git-filter-repo": "^0.0.30",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "6.5",
+    "multer": "^2.0.2",
+    "ngrok": "^5.0.0-beta.2",
+    "nodemailer": "^6.9.14",
+    "pg": "^8.14.1",
+    "uuid": "^8.3.2",
+    "xml2js": "^0.6.2",
+    "xmlbuilder2": "^4.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "nodemon": "^3.1.11",
+    "typescript": "^5.7.2"
+  }
+}
